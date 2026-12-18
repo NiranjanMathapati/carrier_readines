@@ -31,7 +31,12 @@ function check(name, condition, info) {
 const login = async (email, password = 'Test@1234') => (await api('POST', '/auth/login', null, { email, password })).data.token;
 
 async function run() {
-  process.env.MONGO_URI = process.env.MONGO_URI.replace(/\/([^/?]+)(\?|$)/, '/$1_test$2');
+  // Use an explicitly supplied, uniquely named database. Never drop the application database.
+  if (!process.env.TEST_MONGO_URI) throw new Error('Set TEST_MONGO_URI to a dedicated test MongoDB server.');
+  const uri = new URL(process.env.TEST_MONGO_URI);
+  if (!['mongodb:', 'mongodb+srv:'].includes(uri.protocol)) throw new Error('Invalid TEST_MONGO_URI.');
+  uri.pathname = '/careerready_test_' + require('crypto').randomBytes(8).toString('hex');
+  process.env.MONGO_URI = uri.toString();
   await connectDB();
   await mongoose.connection.dropDatabase();
   await Promise.all(Object.values(mongoose.models).map((m) => m.createIndexes()));

@@ -33,7 +33,7 @@ Open **http://localhost:5173**. The API runs on http://localhost:5000. Stop with
 - `setup` installs packages and creates the `.env` files (needs internet, first time only).
 - Starter data loads automatically when the server starts.
 - Optional: `npm run seed` **erases** the `careerready` database and adds sample students with interview history.
-- `npm test` runs the end-to-end workflow checks on a separate `careerready_test` database.
+- Run `npm run test:startup --prefix backend` for configuration and HTTP checks. For workflow tests, set `TEST_MONGO_URI` to a dedicated test MongoDB server and `JWT_SECRET` to a test secret, then run `npm test`. The suite creates and drops a uniquely named test database.
 
 ### If something goes wrong
 | Problem | Fix |

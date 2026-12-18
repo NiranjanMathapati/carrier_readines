@@ -2,18 +2,20 @@ require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./config/db');
 const bootstrap = require('./utils/bootstrap');
+const { validateStartup } = require('./config/startup');
 
 const PORT = process.env.PORT || 5000;
 
-if (!process.env.JWT_SECRET || !process.env.MONGO_URI) {
-  console.error('Missing JWT_SECRET or MONGO_URI. Copy .env.example to .env first.');
-  process.exit(1);
+async function start() {
+  validateStartup();
+  await connectDB();
+  await bootstrap();
+  app.listen(PORT, '0.0.0.0', () => console.log('Server listening on port ' + PORT));
 }
 
-connectDB()
-  .then(bootstrap)
-  .then(() => app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`)))
-  .catch((err) => {
-    console.error('Could not start the server:', err.message);
-    process.exit(1);
-  });
+start().catch((err) => {
+  // MongoDB errors may contain connection details. Avoid printing credentials.
+  const message = err.message.replace(/mongodb(?:\+srv)?:\/\/[^\s]+/gi, '[redacted MongoDB URI]');
+  console.error('Could not start the server:', message);
+  process.exit(1);
+});

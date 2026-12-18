@@ -48,7 +48,7 @@ async function loadStarterData() {
 }
 
 async function createStaffAccounts() {
-  if (process.env.SEED_DEMO_ACCOUNTS === 'false') return;
+  if (process.env.SEED_DEMO_ACCOUNTS === 'false' || (process.env.NODE_ENV === 'production' && process.env.SEED_DEMO_ACCOUNTS !== 'true')) return;
   const password = await bcrypt.hash(process.env.DEMO_PASSWORD || 'Demo@1234', 10);
   const add = (name, email, role) => insertMissing(User, { email }, { name, role, password, isActive: true });
   if (!(await User.exists({ role: 'admin' }))) await add('Admin User', 'admin@careerready.com', 'admin');
