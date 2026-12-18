@@ -43,16 +43,18 @@ export default function Landing() {
 
       <section className="hero">
         <div>
-          <h1>Prepare Smarter. Practice Better. <em>Become Career Ready.</em></h1>
-          <p>Students often prepare for placements without structure or honest feedback. CareerReady brings goals, practice, mock interviews and evaluation into one platform, so you always know what to work on next.</p>
+          <div className="eyebrow"><span /> Career preparation workspace</div>
+          <h1>Build confidence for your <em>next interview.</em></h1>
+          <p>CareerReady brings career goals, practice questions, mock interviews and scored feedback together, so you can see what to work on next.</p>
           <div className="row">
             <Link to={start} className="btn lg">Start preparing <ArrowRight size={18} /></Link>
             <a href="#how" className="btn lg ghost">See how it works</a>
           </div>
+          <div className="hero-caption"><span className="caption-line" /> Goals · Practice · Feedback</div>
         </div>
         <div className="preview" aria-hidden="true">
-          <small>Sample preview</small>
-          <div className="row">
+          <div className="preview-head"><span className="preview-mark">C</span><div><b>Readiness overview</b><small>Sample dashboard</small></div><span className="preview-dots">•••</span></div>
+          <div className="preview-body row">
             <Ring value={72} label="Readiness" />
             <div className="grow">
               <Progress label="Technical" value={78} />
@@ -60,6 +62,7 @@ export default function Landing() {
               <Progress label="Preparation" value={64} />
             </div>
           </div>
+          <div className="preview-foot"><span /> Illustrative progress data</div>
         </div>
       </section>
 
@@ -106,7 +109,7 @@ export default function Landing() {
 
       <section className="cta">
         <h2>Your next interview starts with practice</h2>
-        <Link to={start} className="btn lg white">Create your free account</Link>
+        <Link to={start} className="btn lg white">{user ? 'Open dashboard' : 'Create your free account'}</Link>
       </section>
 
       <footer>
